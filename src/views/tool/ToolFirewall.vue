@@ -129,7 +129,7 @@ async function togglePort({
   const argupnp = upnp ? '&upnp' : ''
   return api
     .put({
-      uri: `firewall/${protocol}/${action}/${port}?comment=${comment}${argupnp}`,
+      uri: `firewall/${protocol}/${action}/${port}?comment=${encodeURIComponent(comment)}${argupnp}`,
       showModal: false,
     })
     .then(() => true)
