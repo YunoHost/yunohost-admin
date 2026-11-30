@@ -304,13 +304,16 @@ const onCustomInstallClick = onSubmit(async () => {
                     {{ $t(`app_state_${app.quality.state}`) }}
                   </BBadge>
 
-                  <YIcon
+                  <span
                     v-if="app.highQuality"
-                    iname="star"
                     class="star"
                     tabindex="0"
-                    :title="$t(`app_state_highquality_explanation`)"
-                  />
+                    role="img"
+                    :title="$t('app_state_highquality_explanation')"
+                    :aria-label="$t('app_state_highquality_explanation')"
+                  >
+                    <YIcon iname="star" />
+                  </span>
                 </small>
               </BCardTitle>
 

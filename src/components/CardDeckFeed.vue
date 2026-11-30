@@ -28,18 +28,27 @@ function getTopParent(prev: HTMLElement): HTMLElement {
     : getTopParent(prev.parentElement!)
 }
 
-function onScroll() {
-  const elem = feedElem.value?.$el
-  if (
-    window.innerHeight >
-    elem.clientHeight + elem.getBoundingClientRect().top - 200
-  ) {
-    busy.value = true
-    range.value = Math.min(range.value + props.stacks, childrenCount.value)
-    nextTick().then(() => {
-      busy.value = false
-    })
+const sentinel = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
+
+function loadMore() {
+  if (range.value >= childrenCount.value) {
+    return
   }
+
+  busy.value = true
+  range.value = Math.min(range.value + props.stacks, childrenCount.value)
+
+  nextTick().then(() => {
+    busy.value = false
+
+    // Re-trigger the observer if the sentinel is still in view
+    const el = sentinel.value
+    if (observer && el) {
+      observer.unobserve(el)
+      observer.observe(el)
+    }
+  })
 }
 
 function onKeydown(e: KeyboardEvent) {
@@ -56,9 +65,16 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll)
   feedElem.value?.$el.addEventListener('keydown', onKeydown)
-  onScroll()
+  observer = new IntersectionObserver(
+    ([event]) => {
+      if (event.isIntersecting) {
+        loadMore()
+      }
+    },
+    { rootMargin: '200px' },
+  )
+  observer.observe(sentinel.value!)
 })
 
 onBeforeUpdate(() => {
@@ -70,7 +86,7 @@ onBeforeUpdate(() => {
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll)
+  observer?.disconnect()
   feedElem.value?.$el.removeEventListener('keydown', onKeydown)
 })
 
@@ -91,4 +107,5 @@ const root = () =>
 
 <template>
   <root />
+  <div ref="sentinel" />
 </template>
