@@ -15,7 +15,6 @@ TMPDIR = $$(pwd)/debian/yunohost-admin
 	dh  $@
 
 override_dh_auto_build:
-	yarnpkg set version classic
 	yarnpkg install --immutable
 	yarnpkg run build
 
