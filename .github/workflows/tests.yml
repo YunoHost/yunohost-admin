@@ -14,12 +14,12 @@ jobs:
       - name: Install yarn and dependencies
         run: |
           sudo apt install yarnpkg
-          yarnpkg install --immutable
+          /usr/bin/yarnpkg install --immutable
 
       - name: Run linter
         run: |
-          yarnpkg lint
+          /usr/bin/yarnpkg lint
 
       - name: Run type checking
         run: |
-          yarnpkg type-check
+          /usr/bin/yarnpkg type-check
