@@ -1,3 +1,11 @@
+yunohost-admin (13.0.4) stable; urgency=low
+
+  - Fix build (yarnpkg, freeze yarn.lock, bump deps) ([#705](http://github.com/YunoHost/yunohost-admin/pull/705))
+
+  Thanks to all contributors <3 ! (Félix Piédallu, Florent)
+
+ -- tituspijean <tituspijean@yunohost.org>  Thu, 17 Dec 2026 23:11:34 +0100
+
 yunohost-admin (13.0.3.1) stable; urgency=low
 
   - fix(build): yarn -> yarnpkg (f8ab4f7a)
