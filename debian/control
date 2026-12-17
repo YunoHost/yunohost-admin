@@ -2,14 +2,14 @@ Source: yunohost-admin
 Section: utils
 Priority: extra
 Maintainer: YunoHost Contributors <contrib@yunohost.org>
-Build-Depends: debhelper (>=12), debhelper-compat (= 13), nodejs (>=10.15.2), node-corepack
+Build-Depends: debhelper (>=12), debhelper-compat (= 13), nodejs (>=20), yarnpkg
 Standards-Version: 3.9.6
 Homepage: https://yunohost.org/
 
 Package: yunohost-admin
 Architecture: all
 Depends: ${misc:Depends}
- , yunohost (>= 12.1)
+ , yunohost (>= 13.0)
 Description: web administration interface for yunohost
  YunoHost aims to make self-hosting accessible to everyone. It configures
  an email, Web and IM server alongside a LDAP base. It also provides
