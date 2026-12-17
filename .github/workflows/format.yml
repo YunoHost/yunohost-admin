@@ -18,16 +18,16 @@ jobs:
 
       - name: Install yarn and dependencies
         run: |
-          yarn set version classic
-          yarn install --frozen-lockfile
+          sudo apt install yarnpkg
+          yarnpkg install --immutable
 
       - name: Apply prettier and eslint fix
         run: |
-          yarn lintfix
+          yarnpkg lintfix
 
       - name: Run type checking
         run: |
-          yarn type-check
+          yarnpkg type-check
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
