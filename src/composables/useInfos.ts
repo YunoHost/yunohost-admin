@@ -155,6 +155,7 @@ export const useInfos = createGlobalState(() => {
   }
 
   function onLogout(route?: RouteLocationNormalizedLoaded) {
+    useSSE().close()
     connected.value = false
     currentUser.value = null
     yunohost.value = undefined

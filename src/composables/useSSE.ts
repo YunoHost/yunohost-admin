@@ -77,6 +77,8 @@ export type ReconnectionArgs = {
 
 export const useSSE = createGlobalState(() => {
   const sseSource = ref<EventSource | null>(null)
+  // Source being opened, `sseSource` is only set once the connection is open
+  let pendingSource: EventSource | null = null
   const reconnectionArgs = ref<ReconnectionArgs | null>(null)
   const reconnectTimeout = ref<number | undefined>()
   const { startRequest, endRequest, historyList } = useRequests()
@@ -91,13 +93,16 @@ export const useSSE = createGlobalState(() => {
 
   function init(): Promise<void> {
     return new Promise((resolve, reject) => {
-      if (sseSource.value) resolve()
+      if (sseSource.value) return resolve()
 
+      pendingSource?.close()
       const sse = new EventSource(`/yunohost/api/sse`, {
         withCredentials: true,
       })
+      pendingSource = sse
 
       sse.onopen = () => {
+        pendingSource = null
         sseSource.value = sse
         reconnectionArgs.value = null
         resolve()
@@ -128,6 +133,15 @@ export const useSSE = createGlobalState(() => {
         reject()
       }
     })
+  }
+
+  function close() {
+    clearTimeout(reconnectTimeout.value)
+    pendingSource?.close()
+    pendingSource = null
+    sseSource.value?.close()
+    sseSource.value = null
+    reconnectionArgs.value = null
   }
 
   /**
@@ -279,5 +293,5 @@ export const useSSE = createGlobalState(() => {
     })
   }
 
-  return { init, reconnecting, tryToReconnect }
+  return { init, close, reconnecting, tryToReconnect }
 })
